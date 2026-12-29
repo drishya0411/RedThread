@@ -24,3 +24,21 @@ cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+
+Create a `backend/.env` file with your Gemini API key:
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+Run the backend server:
+```powershell
+python -m uvicorn main:app --reload --port 8000
+```
+
+### 2. Frontend
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:5173` in your browser.
