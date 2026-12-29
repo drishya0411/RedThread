@@ -267,6 +267,13 @@ export function DashboardPage() {
     }
   };
 
+  const statButtonStyle: React.CSSProperties = {
+    textAlign: 'left',
+    width: '100%',
+    cursor: 'pointer',
+    font: 'inherit',
+  };
+
   return (
     <div className="page-container">
       <header className="page-header">
@@ -300,29 +307,54 @@ export function DashboardPage() {
       </header>
 
       <section className="stats-grid" aria-label="Investigation metrics">
-        <div className="stat-card">
+        <button
+          type="button"
+          className="stat-card"
+          style={statButtonStyle}
+          onClick={() =>
+            document.getElementById('saved-cases')?.scrollIntoView({ behavior: 'smooth' })
+          }
+        >
           <div className="stat-label">Saved Cases</div>
           <div className="stat-value">{cases.length}</div>
           <div className="stat-meta">Active dossiers on device</div>
-        </div>
-        <div className="stat-card">
+        </button>
+
+        <button
+          type="button"
+          className="stat-card"
+          style={statButtonStyle}
+          onClick={() => navigate('/timeline')}
+        >
           <div className="stat-label">Timeline Events</div>
           <div className="stat-value">{totalEvents}</div>
           <div className="stat-meta">Chronologically indexed entries</div>
-        </div>
-        <div className="stat-card">
+        </button>
+
+        <button
+          type="button"
+          className="stat-card"
+          style={statButtonStyle}
+          onClick={() => navigate('/contradictions')}
+        >
           <div className="stat-label">Timestamp Conflicts</div>
           <div className="stat-value red">{totalConflicts}</div>
           <div className="stat-meta">Flagged for cross-examination</div>
-        </div>
-        <div className="stat-card">
+        </button>
+
+        <button
+          type="button"
+          className="stat-card"
+          style={statButtonStyle}
+          onClick={() => navigate('/search')}
+        >
           <div className="stat-label">Indexed Sources</div>
           <div className="stat-value">{totalSources}</div>
           <div className="stat-meta">Reference badges verified</div>
-        </div>
+        </button>
       </section>
 
-      <section style={{ marginBottom: 20 }}>
+      <section id="saved-cases" style={{ marginBottom: 20 }}>
         <div
           style={{
             display: 'flex',
